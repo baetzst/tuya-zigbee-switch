@@ -1,0 +1,55 @@
+name: Build Unterputztaster
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - unterputztaster
+
+env:
+  BOARD: UNTERPUTZTASTER_SINGLE
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make python3 unzip wget
+
+      - uses: actions/cache@v4
+        with:
+          path: telink_tools
+          key: telink-tools-v3.7.2.0
+
+      - name: Install SDK and toolchain
+        run: |
+          make setup_venv
+          make telink/tools/all
+
+      - name: Build firmware
+        run: |
+          source .venv/bin/activate
+          DEVICE_TYPE=end_device make board/build
+          mkdir -p dist
+          cp bin/end_device/${BOARD}_END_DEVICE/*.bin bin/end_device/${BOARD}_END_DEVICE/*.zigbee dist/
+
+      - name: Build Zigbee2MQTT converter
+        run: |
+          source .venv/bin/activate
+          python3 -c "import os,yaml; b=os.environ['BOARD']; db=yaml.safe_load(open('device_db.yaml')); yaml.safe_dump({b: db[b]}, open('dist/db.yaml','w'))"
+          python3 helper_scripts/make_z2m_custom_converters.py dist/db.yaml > dist/unterputztaster.js
+          rm dist/db.yaml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unterputztaster-firmware
+          path: dist/
+          if-no-files-found: error

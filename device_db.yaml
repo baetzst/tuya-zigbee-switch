@@ -6443,3 +6443,30 @@ SWITCH_ZEMISMART_TS0601_6GANG:
   info: Needs pinout. Secondary MCU. 6-gang!
   threads: https://github.com/romasku/tuya-zigbee-switch/issues/209
   store: https://www.zemismart.com/products/tb26-6
+UNTERPUTZTASTER_SINGLE:
+  human_name: Unterputztaster single
+  category: remote
+  power: CR2032
+  neutral: without
+  output: nothing
+  device_type: end_device
+  stock_model_name: Unterputztaster-single
+  stock_manufacturer_name: baetzst
+  stock_converter_manufacturer: Custom
+  stock_converter_model: Unterputztaster-single
+  override_z2m_device: null
+  tuya_module: ZTU
+  mcu_family: Telink
+  mcu: TLSR8258
+  config_str: baetzst;Unterputztaster-single;BC0f;SD7f;LB5;IB4;BTC4;M;
+  alt_config_str: null
+  old_manufacturer_names: null
+  old_zb_models: null
+  stock_manufacturer_id: null
+  stock_image_type: null
+  firmware_image_type: 47119
+  build: yes
+  status: in_progress
+  info: Self-built wall button
+  threads: null
+  store: null
