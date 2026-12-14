@@ -6458,7 +6458,7 @@ UNTERPUTZTASTER_SINGLE:
   tuya_module: ZTU
   mcu_family: Telink
   mcu: TLSR8258
-  config_str: baetzst;Unterputztaster-single;BD3u;SD7f;LB5;IB4;BTC4;M;
+  config_str: baetzst;Unterputztaster-single;BD3f;SD7f;LB5;IB4;BTC4;M;
   alt_config_str: null
   old_manufacturer_names: null
   old_zb_models: null
